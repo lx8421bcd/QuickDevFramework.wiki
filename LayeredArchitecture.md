@@ -1,16 +1,16 @@
 
-## 分层架构
-基本版应用框架库，网络模块基于Retrofit构建    
+## 分层框架
+分层架构的主要目的是为了将Activity和Fragment中繁重的数据处理逻辑抽离出来交由一个中间层处理，并统一管理缓存、数据库、网络调用，向上层提供封闭数据获取细节，以此减少Activity和Fragment的负担。大幅提升项目的可读性、健壮性、可维护性。
 
 ### 使用监听器回调
-网络模块由 Retrofit 2.0 构建；framework模块的结构和app工程的建议结构如图  
+framework模块的结构和app工程的建议结构如图  
 ![retrofit-base architecture](https://raw.githubusercontent.com/wiki/ShonLin/QuickDevFramework/layered-arch-base.png)  
 
 应用整体分为4层，各层概要介绍如下：
 
-* UI层：应用UI相关的模块，比如Activity、Fragment、Dialog、自定义View等，Activity、Fragment、DialogFragment除非是有特殊用途，否则建议整体继承自       framework包的BaseActivity、BaseFragment等基类，享受框架提供的功能。
+* UI层：应用UI相关的模块，比如Activity、Fragment、Dialog、自定义View等，Activity、Fragment、DialogFragment除非是有特殊用途，否则建议整体继承自framework包的BaseActivity、BaseFragment等基类，享受框架提供的功能。
 
-* DataManager层：负责应用整体的数据管理，UI层与其交互通过该层提供的ActionCallbackListener接口，在回调中返回数据。UI层不可直接处理缓存，网络调用，这   些功能应该全部由DataManager负责。
+* DataManager层：负责应用整体的数据管理，UI层与其交互通过该层提供的ActionCallbackListener接口，在回调中返回数据。UI层不可直接处理缓存，网络调用，这些功能应该全部由DataManager负责。
 
 * DataStore层：本层主要由各种数据管理类和声明的Server API组成，提供实例给上层调用
 

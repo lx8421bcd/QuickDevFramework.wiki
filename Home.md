@@ -5,7 +5,10 @@
 * retrofit-rx: 与retrofit-base分支的区别在于使用RxJava管理App内的网络调用，集成了rx-lifecycle对RxJava调用的生命周期进行管理。整体架构与retrofit-base基本一致，适合中小型项目快速开发使用
 * mvvm-rx: 在retrofit-rx的基础上，以Google的android-architecture-components组件实现了MVVM框架，数据绑定由RxJava实现，适合较大型项目和长期维护的项目使用
 
-注：上述分支集成的均为RxJava2，如需使用RxJava1请自行修改  
+注：
+
+* 上述分支集成的均为RxJava2，如需使用RxJava1请自行修改  
+* 关于分层框架的思路，请参考 [分层框架](https://github.com/ShonLin/QuickDevFramework/wiki/LayeredArchitecture)
 
 
 ## 项目集成
