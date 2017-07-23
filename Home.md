@@ -1,4 +1,13 @@
-在README里面已经说过，这个框架的目的就是为了提供一个framework module，为项目开发提供一个基础的框架，同时作为一个代码库，免去大部分在开发项目中的重复劳动。 
+在README里面已经说过，这个框架的目的就是为了提供一个framework module，为项目开发提供一个基础的框架，同时作为一个代码库，免去大部分在开发项目中的重复劳动。   
+项目有三个分支  
+
+* retrofit-base:  此分支没有使用RxJava作为分层架构间的数据连接，而是使用应用内自己实现的ActionListener作为UI请求数据层的数据回调，适合初学Android开发、没有RxJava使用经验的同学拿来使用，因为基础框架非常简单，目前已经基本停止更新框架相关内容，主要更新代码库和工具类，在其他分支有新的工具类或者bug修复时将会更新此分支
+* retrofit-rx: 与retrofit-base分支的区别在于使用RxJava管理App内的网络调用，集成了rx-lifecycle对RxJava调用的生命周期进行管理。整体架构与retrofit-base基本一致，适合中小型项目快速开发使用
+* mvvm-rx: 在retrofit-rx的基础上，以Google的android-architecture-components组件实现了MVVM框架，数据绑定由RxJava实现，适合较大型项目和长期维护的项目使用
+
+注：上述分支集成的均为RxJava2，如需使用RxJava1请自行修改  
+
+
 ## 项目集成
 ### 1. 模块导入
  作为一个App的骨架，请以导入module的方式集成，将所需分支的Project下载下来后可以看到app和framework两个module
